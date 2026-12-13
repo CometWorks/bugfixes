@@ -1,7 +1,7 @@
 # Jagged edges on block label text seen close up
 
 **Category:** Client only
-**Patch:** `ClientPlugin/Patches/TextAtlasAlphamaskPatch.cs`
+**Patch:** `ClientPlugin/Patches/Dx11/TextAtlasAlphamaskPatch.cs`
 **Pull request:** [#24](https://github.com/CometWorks/bugfixes/pull/24)
 
 ## The bug

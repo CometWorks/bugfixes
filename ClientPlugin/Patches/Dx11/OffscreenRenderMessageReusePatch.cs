@@ -5,7 +5,7 @@ using Shared.Plugin;
 using VRage.Render11.Render;
 using VRageRender.Messages;
 
-namespace ClientPlugin.Patches;
+namespace ClientPlugin.Patches.Dx11;
 
 // Fixes the render thread crashing with InvalidOperation_EnumFailedVersion in
 // MyOffscreenRenderer.MyData.Dispose (SE-1377), seen with many LCDs on a busy server.

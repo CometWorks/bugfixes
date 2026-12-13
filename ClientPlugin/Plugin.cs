@@ -14,12 +14,13 @@ using VRage.FileSystem;
 using VRage.Game;
 using VRage.Plugins;
 using VRage.Scripting;
+using VRageRender;
 // Define assembly version when compiled by Pulsar
 #if !LOCAL_BUILD
 using System.Reflection;
 
-[assembly: AssemblyVersion("1.25.0.0")]
-[assembly: AssemblyFileVersion("1.25.0.0")]
+[assembly: AssemblyVersion("1.28.0.0")]
+[assembly: AssemblyFileVersion("1.28.0.0")]
 
 #endif
 
@@ -75,7 +76,9 @@ public class Plugin : IPlugin, ICommonPlugin
         var gameVersion = MyFinalBuildConstants.APP_VERSION_STRING.ToString();
         Common.SetPlugin(this, gameVersion, MyFileSystem.UserDataPath);
 
-        if (!PatchHelpers.HarmonyPatchAll(Log, new Harmony(Name), startupConfig))
+        // The game can fall back to DX11 even when the player requested Vulkan.
+        var renderer = MyRenderProxy.IsInstantiated ? MyRenderProxy.RendererInterfaceName() : null;
+        if (!PatchHelpers.HarmonyPatchAll(Log, new Harmony(Name), startupConfig, renderer))
         {
             failed = true;
             return;

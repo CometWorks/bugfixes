@@ -1,7 +1,7 @@
 # Render thread stalls from constant mesh id hashes
 
 **Category:** Client only
-**Patch:** `ClientPlugin/Patches/MeshIndexHashPatch.cs`
+**Patch:** `ClientPlugin/Patches/Dx11/MeshIndexHashPatch.cs`
 **Pull request:** [#13](https://github.com/CometWorks/bugfixes/pull/13)
 
 ## The bug

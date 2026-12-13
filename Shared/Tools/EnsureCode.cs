@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
@@ -25,19 +24,9 @@ public class EnsureCode : Attribute
         this.allowedHashes = allowedHashes;
     }
 
-    public static IEnumerable<CodeChange> Verify()
+    public static IEnumerable<CodeChange> Verify(IEnumerable<Type> patchTypes)
     {
-        var reflectedType = new StackTrace().GetFrame(1).GetMethod().ReflectedType;
-        if (reflectedType == null)
-            throw new Exception("Cannot determine the caller's assembly");
-
-        var callingAssembly = reflectedType.Assembly;
-        return Verify(callingAssembly);
-    }
-
-    private static IEnumerable<CodeChange> Verify(Assembly pluginAssembly)
-    {
-        return AccessTools.GetTypesFromAssembly(pluginAssembly).SelectMany(Verify);
+        return patchTypes.SelectMany(Verify);
     }
 
     private static IEnumerable<CodeChange> Verify(Type patchType)
