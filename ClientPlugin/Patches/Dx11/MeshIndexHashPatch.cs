@@ -9,7 +9,7 @@ using VRageRender;
 
 [assembly: IgnoresAccessChecksTo("VRage.Render11")]
 
-namespace ClientPlugin.Patches;
+namespace ClientPlugin.Patches.Dx11;
 
 // Fixes the render thread freezing the game for up to a minute after loading or respawning
 // next to a planet, worst at the "photo mode" voxel quality.

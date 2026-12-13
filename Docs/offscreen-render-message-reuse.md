@@ -1,7 +1,7 @@
 # Render thread crash in the LCD offscreen renderer
 
 **Category:** Client only
-**Patch:** `ClientPlugin/Patches/OffscreenRenderMessageReusePatch.cs`
+**Patch:** `ClientPlugin/Patches/Dx11/OffscreenRenderMessageReusePatch.cs`
 **Pull request:** [#43](https://github.com/CometWorks/bugfixes/pull/43)
 **Reported in:** SE-1377 (CometWorks tickets)
 

@@ -9,7 +9,7 @@ using Shared.Plugin;
 using VRage.FileSystem;
 using VRage.Render11.Resources;
 
-namespace ClientPlugin.Patches;
+namespace ClientPlugin.Patches.Dx11;
 
 // Fixes the stair-stepped edges of the text on block labels, like "1x1x1 CARGO CONTAINER",
 // when looked at from close up.

@@ -77,6 +77,11 @@ In Pulsar, open **Plugins**, double-click **Bugfixes**, and click **Settings**. 
 fix is enabled by default, except the ones marked "off by default" above. Changes are saved to `Bugfixes.cfg` and take effect
 after restarting the game. Existing values in that file are preserved.
 
+With [SE-Vulkan](https://github.com/PhoenixTheSage/SE-Vulkan), Bugfixes skips the
+mesh index, LCD offscreen rendering, and text atlas fixes while Vulkan is active.
+They run according to your saved settings whenever the game starts on DX11,
+including after a Vulkan fallback.
+
 If a world has a different folder name and session name, check its existing mod
 data before changing the [world storage setting](Docs/world-save-path.md).
 

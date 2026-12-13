@@ -14,7 +14,12 @@ namespace Shared.Patches;
 // ReSharper disable once UnusedType.Global
 public static class PatchHelpers
 {
-    public static bool HarmonyPatchAll(IPluginLogger log, Harmony harmony, PluginConfig config)
+    public static bool HarmonyPatchAll(
+        IPluginLogger log,
+        Harmony harmony,
+        PluginConfig config,
+        string renderer = null
+    )
     {
         if (!config.Enabled)
             return true;
@@ -27,10 +32,12 @@ public static class PatchHelpers
         }
 #endif
 
+        Type[] patchTypes;
         log.Debug("Scanning for conflicting code changes");
         try
         {
-            var codeChanges = EnsureCode.Verify().ToList();
+            patchTypes = GetPatchTypes(renderer);
+            var codeChanges = EnsureCode.Verify(patchTypes).ToList();
             if (codeChanges.Count != 0)
             {
                 log.Critical("Detected conflicting code changes:");
@@ -48,7 +55,7 @@ public static class PatchHelpers
         log.Debug("Applying Harmony patches");
         try
         {
-            foreach (var type in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
+            foreach (var type in patchTypes)
             {
                 if (!type.IsDefined(typeof(HarmonyPatch), false))
                     continue;
@@ -70,6 +77,15 @@ public static class PatchHelpers
         }
 
         return true;
+    }
+
+    private static Type[] GetPatchTypes(string renderer)
+    {
+        // Exclude the whole namespace, including nested comparers, before inspecting any methods or Harmony attributes.
+        var types = AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly());
+        return renderer == "VRageRender.MyDX11Render"
+            ? types
+            : types.Where(type => type.Namespace != "ClientPlugin.Patches.Dx11").ToArray();
     }
 
     private static string GetFixId(Type patch)
