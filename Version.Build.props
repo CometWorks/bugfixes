@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <!-- Plugin version, change it here at a single place -->
-    <Version>1.28.1</Version>
+    <!-- Plugin version, keep in sync with the client and server Plugin.cs assembly attributes -->
+    <Version>1.29.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
   </PropertyGroup>
