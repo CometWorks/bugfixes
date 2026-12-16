@@ -119,6 +119,18 @@ public class PluginConfig : IPluginConfig
 
     [Category("User interface")]
     [ConfigTarget(PluginTarget.Client)]
+    [DisplayName("Prevent chat crashes while respawning")]
+    [Description(
+        "Skip animation and emote commands while the local player is missing. Restart to apply changes."
+    )]
+    public bool RespawnChatPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("User interface")]
+    [ConfigTarget(PluginTarget.Client)]
     [DisplayName("Guard the HUD energy time stat")]
     [Description("Guard the HUD energy time stat. Restart to apply changes.")]
     public bool HudEnergyTimeRemainingStatPatch
