@@ -42,6 +42,8 @@ harmony.CreateClassProcessor(patch).Patch();
 foreach (var current in new[] { null, RuntimeHelpers.GetUninitializedObject(session) })
 {
     AccessTools.Field(session, "m_static").SetValue(null, current);
+    if (!canHandle("/help"))
+        throw new Exception("Registered chat commands must still be recognized");
     foreach (var message in new[] { "!info", "hello world" })
         if (canHandle(message))
             throw new Exception($"Animation lookup swallowed {message}");
