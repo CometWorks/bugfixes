@@ -131,6 +131,18 @@ public class PluginConfig : IPluginConfig
 
     [Category("User interface")]
     [ConfigTarget(PluginTarget.Client)]
+    [DisplayName("Keep the Message of the Day readable after a resize")]
+    [Description(
+        "Stop the Message of the Day text from being drawn twice after the game window changes size. Restart to apply changes."
+    )]
+    public bool MotdResizePatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("User interface")]
+    [ConfigTarget(PluginTarget.Client)]
     [DisplayName("Guard the HUD energy time stat")]
     [Description("Guard the HUD energy time stat. Restart to apply changes.")]
     public bool HudEnergyTimeRemainingStatPatch
