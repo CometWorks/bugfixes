@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+
+    <Id>motd-probe</Id>
+    <GroupId>motd-probe</GroupId>
+    <RepoId>local/motd-probe</RepoId>
+
+    <FriendlyName>MotD Probe</FriendlyName>
+    <Author>CometWorks</Author>
+
+    <Tooltip>Test only: resizes the backbuffer on request</Tooltip>
+    <Description>Test only, for tests/motd-resize/rig.py of the Bugfixes plugin. A file motd-probe.txt holding a size
+        such as 640x544 in the game's user data folder makes the probe switch the backbuffer to that size, the way
+        LinuxCompat does when the window changes size. It logs each screen size change the game applies.
+    </Description>
+
+    <Runtimes>CoreCLR</Runtimes>
+
+    <Hidden>true</Hidden>
+
+    <Commit>TODO</Commit>
+
+</PluginData>
