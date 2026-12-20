@@ -141,6 +141,18 @@ public class PluginConfig : IPluginConfig
 
     [Category("User interface")]
     [ConfigTarget(PluginTarget.Client)]
+    [DisplayName("Cancel window close with Escape")]
+    [Description(
+        "Press Escape at the save prompt to return to the world instead of quitting without saving. Restart to apply changes."
+    )]
+    public bool CancelWindowClosePatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("User interface")]
+    [ConfigTarget(PluginTarget.Client)]
     [DisplayName("Exit when the save progress box outlives the session")]
     [Description(
         "Exit the game instead of crashing when the save progress box is answered after the session unloaded. Restart to apply changes."
