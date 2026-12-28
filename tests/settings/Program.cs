@@ -15,9 +15,9 @@ var defaults = new PluginConfig();
 // Off by default: characters pushing resting grids changes gameplay, servers opt in.
 string[] offByDefault = [nameof(PluginConfig.CharacterGridPushPatch)];
 if (
-    properties.Length != 45
+    properties.Length != 46
     || properties.Any(p => (bool)p.GetValue(defaults) == offByDefault.Contains(p.Name))
-    || typeof(PluginConfig).GetProperties().Length != 49
+    || typeof(PluginConfig).GetProperties().Length != 50
     || defaults.CharacterContactRestSpeed != 0f
     || defaults.CharacterPredictionHoldSeconds != 2f
     || defaults.CharacterPredictionBlendSeconds != 0.5f
@@ -80,5 +80,5 @@ if (
     throw new Exception("Changed values did not survive XML round-trip.");
 
 Console.WriteLine(
-    "PASS: 45 boolean defaults, rest speed, prediction hold, blend and RTT unit, legacy config, change notifications, XML round-trip"
+    "PASS: 46 boolean defaults, rest speed, prediction hold, blend and RTT unit, legacy config, change notifications, XML round-trip"
 );

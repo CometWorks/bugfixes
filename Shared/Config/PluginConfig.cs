@@ -413,6 +413,17 @@ public class PluginConfig : IPluginConfig
         set => SetValue(ref field, value);
     } = true;
 
+    [Category("Physics")]
+    [DisplayName("Skip meteors that closed before a safe zone destroys them")]
+    [Description(
+        "Skip meteors that closed before a safe zone destroys them. Restart to apply changes."
+    )]
+    public bool SafeZoneClosedMeteorPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
     [Category("Characters")]
     [DisplayName("Skip radiation updates on closed characters")]
     [Description("Skip radiation updates on closed characters. Restart to apply changes.")]
