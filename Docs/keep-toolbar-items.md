@@ -41,3 +41,7 @@ The host's game is the server, so the host needs Bugfixes for the other players'
 
 `tests/keep-toolbar-items` checks the copy, the limits and the loading against the game's own
 assemblies.
+
+The game test `tests/keep-toolbar-items/rig.py` does the same with a real server and client: a
+reconnect, a client without Toolbar Manager, a server restart and a return to a server without the
+fix. `rig.py control` shows the loss without Bugfixes.

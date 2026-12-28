@@ -9,6 +9,7 @@
     <NoWarn>$(NoWarn);MSB3277;CS0436</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="probe/**" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
     <Reference Include="Sandbox.Game;Sandbox.Common;Sandbox.Graphics;SpaceEngineers.ObjectBuilders;VRage;VRage.Game;VRage.Library;VRage.Math;VRage.Render">
       <Private>false</Private>
