@@ -19,8 +19,10 @@ queues that with `MySandboxGame.Static.Invoke`, and the main thread runs
 its components are gone, and `GameLogic` is null. Nothing catches an exception out of a queued
 invoke, so the game or server stops.
 
-How the meteor closed is not in the logs. It may have hit something at the edge of the zone, or two
-overlapping zones may have queued it.
+Two overlapping zones are enough. The first zone's queued call marks the meteor for closing, but the
+meteor still flies on for the rest of that update. When it enters the second zone then, that zone
+queues it again, and it is gone by the next update. The logs don't show whether this is what
+happened on that server. A meteor that hits something at the edge of a zone may close in time too.
 
 ## The fix
 
@@ -42,4 +44,15 @@ game logic away as closing does, and runs the game's real queue. Without the fix
 exception above. With it a closed meteor is left alone, and a living one is still destroyed. The two
 arguments select other binaries, such as the dedicated server's and the server plugin.
 
-Run on Linux with .NET 10 only, not in a running game or server.
+It also ran in a dedicated server (Magnetar on Linux, .NET 10) with a probe plugin that spawned
+20 meteors at a time and flew them at real safe zones, two runs each without and with the fix:
+
+| safe zones | without the fix | with the fix |
+| --- | --- | --- |
+| one that allows shooting | all 20 fly on | all 20 fly on |
+| one that forbids shooting | all 20 destroyed | all 20 destroyed |
+| two that forbid shooting, the inner edge 1.5 m behind the outer one | the server stops with the exception above | all 20 destroyed, the server runs on |
+
+One run each on the node of a one-node cluster gave the same results.
+
+It has not run in a game client or on .NET Framework 4.8.
