@@ -73,6 +73,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Crash when a piston base without its subparts attaches its top](Docs/piston-attach-without-subparts.md)
 - [Crash when a conveyor tube without a conveyor line updates](Docs/conveyor-tube-without-line.md)
 - [Crash after joining or respawning near rotors and hinges while their grids stream in](Docs/mechanical-reattach-thread.md)
+- [Items of client plugins, such as Toolbar Manager's block groups, lost from the character toolbar after rejoining a server](Docs/keep-toolbar-items.md)
 
 ## Client settings
 

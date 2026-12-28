@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Dedicated64 Condition="'$(Dedicated64)' == ''"
+      >$(HOME)/.steam/steam/steamapps/common/SpaceEngineersDedicatedServer/DedicatedServer64</Dedicated64>
+    <NoWarn>$(NoWarn);MSB3277;CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <Reference Include="Sandbox.Game;Sandbox.Common;Sandbox.Graphics;SpaceEngineers.ObjectBuilders;VRage;VRage.Game;VRage.Library;VRage.Math;VRage.Render">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Bugfixes" HintPath="../../ServerPlugin/bin/Release/net10.0/Bugfixes.dll" />
+    <AssemblyMetadata Include="Dedicated64" Value="$(Dedicated64)" />
+  </ItemGroup>
+  <PropertyGroup>
+    <AssemblySearchPaths>$(AssemblySearchPaths);$(Dedicated64)</AssemblySearchPaths>
+  </PropertyGroup>
+</Project>

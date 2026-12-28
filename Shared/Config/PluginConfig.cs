@@ -470,6 +470,17 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Mods, scripts and world storage")]
+    [DisplayName("Keep toolbar items of client plugins")]
+    [Description(
+        "The server keeps items such as the block groups of Toolbar Manager in the character toolbar. Restart to apply changes."
+    )]
+    public bool KeepToolbarItemsPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Mods, scripts and world storage")]
     [DisplayName("Handle entity ID zero when loading the camera")]
     [Description("Handle entity ID zero when loading the camera. Restart to apply changes.")]
     public bool LoadCameraEntityIdZeroPatch
