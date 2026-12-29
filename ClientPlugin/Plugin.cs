@@ -45,11 +45,24 @@ public class Plugin : IPlugin, ICommonPlugin
     // ReSharper disable once UnusedMember.Global
     public static CSharpCompilation Rewrite(CSharpCompilation compilation, MyApiTarget target)
     {
-        var current = Common.Config ?? StartupConfig.AtStartup;
-        if (!current.Enabled || !current.IsolateMathStatics)
-            return compilation;
+        return IsolatesMathStatics
+            ? MathStaticsRewriter.Rewrite(compilation, target, Logger)
+            : compilation;
+    }
 
-        return MathStaticsRewriter.Rewrite(compilation, target, Logger);
+    // Called by the Performance plugin for the keys of its compile cache, so switching the setting
+    // compiles the scripts and mods again. Has to tell every setting Rewrite depends on.
+    // ReSharper disable once UnusedMember.Global
+    public static string RewriteSettings() =>
+        $"{nameof(IPluginConfig.IsolateMathStatics)}={(IsolatesMathStatics ? "on" : "off")}";
+
+    private static bool IsolatesMathStatics
+    {
+        get
+        {
+            var current = Common.Config ?? StartupConfig.AtStartup;
+            return current.Enabled && current.IsolateMathStatics;
+        }
     }
 
     [System.Runtime.CompilerServices.MethodImpl(

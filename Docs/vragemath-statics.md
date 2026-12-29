@@ -92,6 +92,12 @@ server ([#41](https://github.com/CometWorks/bugfixes/issues/41)). The server plu
 takes the folder from the `-path` argument, the one the game is about to use, or the
 defaults without remembering them if there is none.
 
+The Performance plugin caches compiled scripts and mods, with the isolation or without it.
+`RewriteSettings`, next to `Rewrite`, tells it whether the isolation is on, and Performance makes
+that a part of its cache key, so scripts are compiled again after the setting is switched
+([SE-3327](https://tasks.cometworks.se/tasks/SE-3327)). Performance 1.24.3 and older don't ask:
+with those, delete `Storage/Performance/Cache` in the user data folder after switching.
+
 Limits:
 
 - It needs a loader that calls `Rewrite`: Pulsar 2.3.3 or later, Magnetar 2.4.1.1 or later.
@@ -132,7 +138,8 @@ once with a `-path` folder whose `Bugfixes.cfg` turns `IsolateMathStatics` off:
 dotnet run -c Release --project tests/rewriter-before-init [-- <Bugfixes.dll> <DedicatedServer64>]
 ```
 
-Bugfixes 1.19.0 fails it with the exception of #41.
+Bugfixes 1.19.0 fails it with the exception of #41. The test also checks the answer of
+`RewriteSettings` in both cases.
 
 In game, with the rig of [SE-628](https://tasks.cometworks.se/tasks/1466):
 

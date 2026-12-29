@@ -113,6 +113,12 @@ internal static class Program
         if (result == null)
             return Fail($"{label}: Rewrite returned null");
 
+        // What Performance adds to its compile cache keys
+        string expected = "IsolateMathStatics=" + (path == null ? "on" : "off");
+        var settings = plugin.GetMethod("RewriteSettings").Invoke(null, null);
+        if (!Equals(settings, expected))
+            return Fail($"{label}: RewriteSettings returned {settings} instead of {expected}");
+
         var config = plugin
             .GetField("configBeforeInit", BindingFlags.NonPublic | BindingFlags.Static)
             .GetValue(null);
