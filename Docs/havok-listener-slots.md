@@ -49,5 +49,5 @@ Before a detach the patch looks for the listener in the array. If it isn't there
 the expected one, for example after a Havok update. The patch then logs a warning and turns itself
 off without having written anything.
 
-A detach from another thread while the step is running still leaves a null slot until the end of
-that step.
+A detach while the step is running, from a contact handler or from another thread, still leaves a
+null slot until the end of that step.

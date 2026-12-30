@@ -206,8 +206,8 @@ public static class HavokListenerSlotPatch
                 if (slots[i] == listener.NativeObject)
                     return true;
 
-        // A physics thread may be changing the array right now, so a miss proves nothing
-        if (stepping)
+        // Another thread may be changing the array right now, so a miss proves nothing
+        if (!CanDropNow)
             return false;
 
         disabled = true;
