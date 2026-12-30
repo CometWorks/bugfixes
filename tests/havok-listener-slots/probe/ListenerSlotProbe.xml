@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>listener-slot-probe</Id>
+  <GroupId>listener-slot-probe</GroupId>
+  <RepoId>local/listener-slot-probe</RepoId>
+
+  <FriendlyName>Listener Slot Probe</FriendlyName>
+  <Author>CometWorks</Author>
+
+  <Tooltip>Test only: closes doors on ore and counts empty Havok listener slots</Tooltip>
+  <Description>Test only, for tests/havok-listener-slots/rig.py of the Bugfixes plugin.</Description>
+
+  <Runtimes>CoreCLR</Runtimes>
+
+  <Hidden>true</Hidden>
+
+  <Commit>TODO</Commit>
+</PluginData>

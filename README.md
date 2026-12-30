@@ -47,6 +47,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 ### Client + Server
 
 - [Crash in Havok's end-of-step contact callbacks after a listener is detached](Docs/havok-end-of-step-callbacks.md)
+- [Heap corruption when two physics threads remove the same detached contact listener, for example around closing doors](Docs/havok-listener-slots.md)
 - [Closed voxel maps kept alive by the voxel loading wait set](Docs/voxel-clipmap-wait-set.md)
 - [Laser antenna link dropped when someone else repairs the antenna](Docs/laser-antenna-repair-weld.md)
 - [Clipboard preview leaving its entity creation block open](Docs/clipboard-preview-creation-block.md)

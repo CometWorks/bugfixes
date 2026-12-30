@@ -195,6 +195,17 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Physics")]
+    [DisplayName("Guard Havok listener slots")]
+    [Description(
+        "Remove detached Havok contact listeners before the physics threads do. Restart to apply changes."
+    )]
+    public bool HavokListenerSlotPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Physics")]
     [ConfigTarget(PluginTarget.Client)]
     [DisplayName("Turn off flames of a ship nobody flies")]
     [Description(
