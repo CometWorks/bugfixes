@@ -72,6 +72,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Crash when a grid with a merge block whose model has no merge field is added to the world](Docs/merge-block-physics.md)
 - [Crash inside Havok when a physics cluster reorder removes a rigid body that is not in the world](Docs/havok-batch-removal.md)
 - [Crash when a piston base without its subparts attaches its top](Docs/piston-attach-without-subparts.md)
+- [Hydrogen and oxygen not flowing through a conveyor welded after the blocks next to it](Docs/conveyor-line-gas-groups.md)
 - [Crash when a conveyor tube without a conveyor line updates](Docs/conveyor-tube-without-line.md)
 - [Crash after joining or respawning near rotors and hinges while their grids stream in](Docs/mechanical-reattach-thread.md)
 
