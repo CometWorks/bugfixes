@@ -27,6 +27,10 @@ A prefix and a postfix on `MyConveyorLine.UpdateIsWorking` call
 `ScheduleResourceDistributorUpdate` when the working state of the line has changed, with or without
 tubes. That only marks the groups; the game rebuilds them once, on its next update.
 
+When a junction between two hydrogen thrusters breaks, the thruster that is cut off loses its fuel
+only if it was built first. If the one at the tank was built first, the other keeps its fuel. The
+unpatched game does the same with a tube between them, because it keeps both in one thruster group.
+
 ## Testing
 
 `tests/conveyor-line-gas/rig.py` starts a Magnetar server on Linux with a probe plugin. The probe
