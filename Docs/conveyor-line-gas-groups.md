@@ -42,3 +42,14 @@ several orders, damaged and repaired, and recreated from the saved grid before t
 | recreated from the save, then the junction welded | tank 0.00 %, thruster without fuel; 0.50 % after adding a conveyor | tank 0.50 %, thruster fueled |
 | junction ground down | tank still fills, 0.55 % to 1.01 % | tank stays at 0.50 % |
 | the other 33 cases | tank fills | tank fills |
+
+The same build on a cluster of two nodes, by a one-off test that isn't in the repository. The tank was watched for 12 s after each step:
+
+| Step | Without the fix | With the fix |
+|------|-----------------|--------------|
+| whole ship, before and after a handover | fills | fills |
+| handed over, then the junction welded on the new node | no new gas, no fuel | fills |
+| junction welded on the first node | no new gas, no fuel | fills |
+| that ship handed over | fills | fills |
+| junction welded during the handover, then on the new node | fills | fills |
+| that ship handed back to the first node | no new gas, no fuel | fills |
