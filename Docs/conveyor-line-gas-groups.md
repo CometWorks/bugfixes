@@ -47,6 +47,9 @@ several orders, damaged and repaired, and recreated from the saved grid before t
 | junction ground down | tank still fills, 0.55 % to 1.01 % | tank stays at 0.50 % |
 | the other 33 cases | tank fills | tank fills |
 
+The same probe in a headless Pulsar client on Linux with an offline world gives the same result: 33
+of 36 cases fine without the fix, 36 with it.
+
 The same build on a cluster of two nodes, by a one-off test that isn't in the repository. The tank was watched for 12 s after each step:
 
 | Step | Without the fix | With the fix |
