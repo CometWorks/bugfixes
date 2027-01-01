@@ -28,6 +28,7 @@ AssemblyLoadContext.Default.Resolving += (context, name) =>
 };
 
 var plugin = AssemblyLoadContext.Default.LoadFromAssemblyPath(dll);
+var patch = plugin.GetType("Shared.Patches.ModelNameLockPatch");
 var model = Assembly.Load("VRage.Game").GetType("VRage.Game.Models.MyModel", true);
 var ids = AccessTools.Field(model, "m_uniqueModelIds");
 var names = AccessTools.Field(model, "m_uniqueModelNames");
@@ -70,12 +71,14 @@ void Reset()
     ids.SetValue(null, Activator.CreateInstance(ids.FieldType));
     names.SetValue(null, Activator.CreateInstance(names.FieldType));
     nextId.SetValue(null, 0);
+    if (patch != null)
+        AccessTools.Field(patch, "names").SetValue(null, new string[4096]);
     for (var i = 0; i < Known; i++)
         if (getId(known[i]) != i)
             throw new Exception("Unexpected model id");
 }
 
-// Read known ids on this thread while the workers register new models
+// Read known ids and the newest ones on this thread while the workers register new models
 (long Reads, int Missing, int Wrong, double Nanoseconds) Stress(Func<int, string> read)
 {
     long reads = 0;
@@ -85,12 +88,16 @@ void Reset()
     for (var round = 0; round < Rounds; round++)
     {
         Reset();
+        var newest = new Model[Workers];
         var workers = added
-            .Select(list => new Thread(() =>
-            {
-                foreach (var name in list)
-                    getId(name);
-            }))
+            .Select(
+                (list, worker) =>
+                    new Thread(() =>
+                    {
+                        foreach (var name in list)
+                            Volatile.Write(ref newest[worker], new Model(getId(name), name));
+                    })
+            )
             .ToArray();
         foreach (var worker in workers)
             worker.Start();
@@ -98,21 +105,28 @@ void Reset()
         while (workers.Any(worker => worker.IsAlive))
         {
             for (var id = 0; id < Known; id++)
-            {
-                reads++;
-                try
-                {
-                    if (read(id) != known[id])
-                        wrong++;
-                }
-                catch (KeyNotFoundException)
-                {
-                    missing++;
-                }
-            }
+                Read(new Model(id, known[id]));
+            for (var worker = 0; worker < Workers; worker++)
+                if (Volatile.Read(ref newest[worker]) is { } last)
+                    Read(last);
         }
         time += Stopwatch.GetElapsedTime(start);
     }
+
+    void Read(Model expected)
+    {
+        reads++;
+        try
+        {
+            if (read(expected.Id) != expected.Name)
+                wrong++;
+        }
+        catch (KeyNotFoundException)
+        {
+            missing++;
+        }
+    }
+
     return (reads, missing, wrong, Math.Round(time.TotalNanoseconds / reads, 1));
 }
 
@@ -141,22 +155,27 @@ void Expect(string what, bool ok, object seen)
 var read = Caller();
 var before = Cost(read);
 var result = Stress(read);
-Expect("without the fix, known models go missing", result.Missing > 0, result);
+Expect("without the fix, registered models go missing", result.Missing > 0, result);
 
-var patch = plugin.GetType("Shared.Patches.ModelNameLockPatch");
 Expect("the fix is in the build", patch != null, dll);
 new Harmony("Bugfixes.Tests.ModelNameLock").CreateClassProcessor(patch).Patch();
 
 read = Caller();
 var after = Cost(read);
 result = Stress(read);
-Expect("with the fix, every known model is found", result is { Missing: 0, Wrong: 0 }, result);
+Expect("with the fix, every registered model is found", result is { Missing: 0, Wrong: 0 }, result);
 
+// A new model's name, past the end of what is remembered
 Reset();
+foreach (var name in added[0])
+    getId(name);
+var last = Known + added[0].Length - 1;
+Expect("the name of a new model is found", read(last) == added[0][^1], read(last));
+
 Exception error = null;
 try
 {
-    read(Known);
+    read(last + 1);
 }
 catch (KeyNotFoundException e)
 {
@@ -164,3 +183,5 @@ catch (KeyNotFoundException e)
 }
 Expect("an id that was never given out still throws", error != null, error?.Message);
 Console.WriteLine($"GetById: {before:F1} ns without the fix, {after:F1} ns with it");
+
+record Model(int Id, string Name);
