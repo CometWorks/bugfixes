@@ -62,6 +62,8 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Crash after a clipboard or projector preview grid fails to load](Docs/clipboard-preview-failed-grid.md)
 - [Crash when radiation damage is queued for a character that then leaves the world](Docs/radiation-stat-closed-character.md)
 - [Crash when a meteor reaches a safe zone and closes before the zone destroys it](Docs/safe-zone-closed-meteor.md)
+- [Safe zone staying off after a power loss around the end of its paid hour, although its block has zone chips](Docs/safe-zone-power-loss.md)
+- [Crash when a boulder is dug into just before its planet sector loses its physics](Docs/environment-sector-physics.md)
 - [Programmable block scripts and mods changing VRage.Math constants like `Vector3D.Zero` for the whole game](Docs/vragemath-statics.md) (on by default, can be turned off)
 - [Thruster override multiplied on every save and load when a mod sets the thrust multiplier](Docs/thrust-override-multiplier.md)
 - [Crash when a pilot leaves a fast ship out of relative dampening range](Docs/cockpit-exit-dampening.md)
@@ -72,6 +74,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Crash when a grid with a merge block whose model has no merge field is added to the world](Docs/merge-block-physics.md)
 - [Crash inside Havok when a physics cluster reorder removes a rigid body that is not in the world](Docs/havok-batch-removal.md)
 - [Crash when a piston base without its subparts attaches its top](Docs/piston-attach-without-subparts.md)
+- [Hydrogen and oxygen not flowing through a conveyor welded after the blocks next to it](Docs/conveyor-line-gas-groups.md)
 - [Crash when a conveyor tube without a conveyor line updates](Docs/conveyor-tube-without-line.md)
 - [Crash after joining or respawning near rotors and hinges while their grids stream in](Docs/mechanical-reattach-thread.md)
 

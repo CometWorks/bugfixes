@@ -331,6 +331,17 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Blocks and conveyors")]
+    [DisplayName("Send gas through newly welded conveyors")]
+    [Description(
+        "Update gas connections when a conveyor starts or stops working. Restart to apply changes."
+    )]
+    public bool ConveyorLineGasGroupsPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Blocks and conveyors")]
     [DisplayName("Guard conveyor tubes without a line")]
     [Description("Guard conveyor tubes without a line. Restart to apply changes.")]
     public bool ConveyorTubeWithoutLinePatch
@@ -425,11 +436,31 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Physics")]
+    [DisplayName("Skip planet sectors without a physics body")]
+    [Description(
+        "Turn off the physics of planet sectors that have no physics body without crashing. Restart to apply changes."
+    )]
+    public bool EnvironmentSectorPhysicsPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Physics")]
     [DisplayName("Skip meteors that closed before a safe zone destroys them")]
     [Description(
         "Skip meteors that closed before a safe zone destroys them. Restart to apply changes."
     )]
     public bool SafeZoneClosedMeteorPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Blocks and conveyors")]
+    [DisplayName("Restart a paid safe zone after a power loss")]
+    [Description("Restart a paid safe zone after a power loss. Restart to apply changes.")]
+    public bool SafeZonePowerLossPatch
     {
         get;
         set => SetValue(ref field, value);

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>sector-probe</Id>
+  <GroupId>sector-probe</GroupId>
+  <RepoId>local/sector-probe</RepoId>
+
+  <FriendlyName>Sector Probe</FriendlyName>
+  <Author>CometWorks</Author>
+
+  <Tooltip>Test only: digs into boulders as their planet sector loses its physics</Tooltip>
+  <Description>Test only, for tests/environment-sector-physics/rig.py of the Bugfixes plugin.</Description>
+
+  <Runtimes>CoreCLR</Runtimes>
+
+  <Hidden>true</Hidden>
+
+  <Commit>TODO</Commit>
+</PluginData>

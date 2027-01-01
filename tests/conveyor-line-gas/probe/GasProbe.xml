@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>gas-probe</Id>
+  <GroupId>gas-probe</GroupId>
+  <RepoId>local/gas-probe</RepoId>
+
+  <FriendlyName>Gas Probe</FriendlyName>
+  <Author>CometWorks</Author>
+
+  <Tooltip>Test only: builds gas systems in different orders and checks that the tank fills</Tooltip>
+  <Description>Test only, for tests/conveyor-line-gas/rig.py of the Bugfixes plugin.</Description>
+
+  <Runtimes>CoreCLR</Runtimes>
+
+  <Hidden>true</Hidden>
+
+  <Commit>TODO</Commit>
+</PluginData>

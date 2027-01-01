@@ -20,10 +20,12 @@
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ClipboardPreviewCreationBlockPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\CockpitExitDampeningPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ClipboardPreviewFailedGridPatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Patches\ConveyorLineGasGroupsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ConveyorSorterControlsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\DebrisEntityIdPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EarlyModTerminalControlsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EmptyStockpilePastePatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Patches\EnvironmentSectorPhysicsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EventControllerSelectedBlocksPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\HavokBatchRemovalPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\HavokEndOfStepCallbackPatch.cs" />
@@ -40,6 +42,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Patches\PlacementTestShapeLeakPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\RadiationStatClosedCharacterPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\SafeZoneClosedMeteorPatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Patches\SafeZonePowerLossPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\SoundBlockEmitterPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ScriptCompilerNamePatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ThrustOverrideMultiplierPatch.cs" />
