@@ -61,5 +61,12 @@ With Bugfixes, all three ran in one server and nothing crashed. *alive* took the
 character from 100 to 90 health as before, and *close* and *clear* logged
 `Skipped the radiation damage of character ...`.
 
-The rig is in the CometWorks workspace on polaris, `~/work/ticket-1289`
-(`rig.py`, `run-all.sh`, `probe/`). Not tested on Windows or on a client.
+`dotnet run -c Release --project tests/radiation-closed-character` repeats the closed character
+without the game, after a Release build. It loads the game assemblies, has the real
+`DoRadiationDamage` queue the damage of a fully irradiated character, clears the character's stats as
+closing does, and runs the game's real queue. Without the fix that throws the exception above. With
+it a closed character, a closing one and one without stats are left alone, and a living one still
+takes its damage. The two arguments select other binaries, such as the dedicated server's and the
+server plugin. It passed with the client's and the server's binaries of game 1.211 on Linux.
+
+Not tested on Windows or in a running client.
