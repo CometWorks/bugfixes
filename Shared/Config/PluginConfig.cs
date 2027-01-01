@@ -436,6 +436,17 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Physics")]
+    [DisplayName("Skip planet sectors without a physics body")]
+    [Description(
+        "Turn off the physics of planet sectors that have no physics body without crashing. Restart to apply changes."
+    )]
+    public bool EnvironmentSectorPhysicsPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Physics")]
     [DisplayName("Skip meteors that closed before a safe zone destroys them")]
     [Description(
         "Skip meteors that closed before a safe zone destroys them. Restart to apply changes."

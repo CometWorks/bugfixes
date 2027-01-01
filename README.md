@@ -63,6 +63,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Crash when radiation damage is queued for a character that then leaves the world](Docs/radiation-stat-closed-character.md)
 - [Crash when a meteor reaches a safe zone and closes before the zone destroys it](Docs/safe-zone-closed-meteor.md)
 - [Safe zone staying off after a power loss around the end of its paid hour, although its block has zone chips](Docs/safe-zone-power-loss.md)
+- [Crash when a boulder is dug into just before its planet sector loses its physics](Docs/environment-sector-physics.md)
 - [Programmable block scripts and mods changing VRage.Math constants like `Vector3D.Zero` for the whole game](Docs/vragemath-statics.md) (on by default, can be turned off)
 - [Thruster override multiplied on every save and load when a mod sets the thrust multiplier](Docs/thrust-override-multiplier.md)
 - [Crash when a pilot leaves a fast ship out of relative dampening range](Docs/cockpit-exit-dampening.md)
