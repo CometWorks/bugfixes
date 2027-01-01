@@ -435,6 +435,15 @@ public class PluginConfig : IPluginConfig
         set => SetValue(ref field, value);
     } = true;
 
+    [Category("Blocks and conveyors")]
+    [DisplayName("Restart a paid safe zone after a power loss")]
+    [Description("Restart a paid safe zone after a power loss. Restart to apply changes.")]
+    public bool SafeZonePowerLossPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
     [Category("Characters")]
     [DisplayName("Skip radiation updates on closed characters")]
     [Description("Skip radiation updates on closed characters. Restart to apply changes.")]

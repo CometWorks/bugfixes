@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PluginData
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="GitHubPlugin"
+>
+  <Id>safe-zone-probe</Id>
+  <GroupId>safe-zone-probe</GroupId>
+  <RepoId>local/safe-zone-probe</RepoId>
+
+  <FriendlyName>Safe Zone Probe</FriendlyName>
+  <Author>CometWorks</Author>
+
+  <Tooltip>Test only: cuts the power of safe zone blocks and reports their zones</Tooltip>
+  <Description>Test only, for tests/safe-zone-power-loss/rig.py of the Bugfixes plugin.</Description>
+
+  <Runtimes>CoreCLR</Runtimes>
+
+  <Hidden>true</Hidden>
+
+  <Commit>TODO</Commit>
+</PluginData>
