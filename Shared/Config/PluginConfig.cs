@@ -331,6 +331,17 @@ public class PluginConfig : IPluginConfig
     } = true;
 
     [Category("Blocks and conveyors")]
+    [DisplayName("Send gas through newly welded conveyors")]
+    [Description(
+        "Update gas connections when a conveyor starts or stops working. Restart to apply changes."
+    )]
+    public bool ConveyorLineGasGroupsPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
+    [Category("Blocks and conveyors")]
     [DisplayName("Guard conveyor tubes without a line")]
     [Description("Guard conveyor tubes without a line. Restart to apply changes.")]
     public bool ConveyorTubeWithoutLinePatch
