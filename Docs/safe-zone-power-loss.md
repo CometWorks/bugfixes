@@ -34,12 +34,16 @@ The zone isn't started when
 - a player switched it off, before or during the power loss;
 - the block was switched off, before or during the power loss;
 - it went off because the chips were used up;
-- nothing is paid for it, which is the case in creative mode and for blocks of NPCs. The zone stays
-  off there, as in the game.
+- nothing is paid for it, which is the case in creative mode and for an NPC's block on a grid that was
+  spawned for NPCs. The zone stays off there, as in the game. An NPC's block on a grid that players
+  built does pay, and its zone starts again.
 
 The mark is saved with the world, as an activation time in a block that isn't activating. The game
 doesn't read that value, so the world loads without the plugin too. Copies like blueprints don't have
 the mark.
+
+On a dedicated server this needs Magnetar 2.4.3.3 or newer. Older versions load the world before the
+plugins start, so the mark isn't read and the zone stays off after a restart, as in the game.
 
 ## Left as they are
 

@@ -117,7 +117,7 @@ public static class SafeZonePowerLossPatch
             )
                 return;
 
-            // Nothing is paid in creative mode or for an NPC's block. The zone stays off as in the game.
+            // Nothing is paid in creative mode or on a grid spawned for NPCs. The zone stays off as in the game.
             var paid =
                 UpkeepTime(__instance)
                 - TimeSpan.FromMilliseconds(MySandboxGame.TotalGamePlayTimeInMilliseconds);
