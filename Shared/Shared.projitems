@@ -24,6 +24,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Patches\DebrisEntityIdPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EarlyModTerminalControlsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EmptyStockpilePastePatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Patches\EnvironmentSectorPhysicsPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\EventControllerSelectedBlocksPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\HavokBatchRemovalPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\HavokEndOfStepCallbackPatch.cs" />
