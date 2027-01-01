@@ -27,8 +27,7 @@ The patch remembers that a zone was on or in its countdown when its block stoppe
 block works again and no paid time is left, it uses a chip first, the way a running zone does at the
 end of its hour. The game then starts the zone as after any power loss, with the countdown. Without
 enough chips, or with another safe zone in the way, the zone stays off and no chip is used. The block
-tries again after the next power loss. While paid time is
-left nothing changes and no chip is used.
+tries again after the next power loss. While paid time is left nothing changes and no chip is used.
 
 The zone isn't started when
 
@@ -70,5 +69,9 @@ It takes about two minutes. Results on Linux with Magnetar 2.4.3.19:
 | Block switched off before or during the power loss | off | off, no chip |
 | No chips, chips added later | off | off |
 | Chips used up, then new chips and a power loss | off | off, no chip |
+
+On a cluster (0.4.56) the mark also went along with the block: power lost at the end of the hour, then a
+handover, the grid offline and back, and a restart of its node. With the fix the zone started when the
+power was back and used one chip, without it the zone stayed off.
 
 It has not run in a game client or on .NET Framework 4.8.
