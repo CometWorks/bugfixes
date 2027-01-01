@@ -466,6 +466,15 @@ public class PluginConfig : IPluginConfig
         set => SetValue(ref field, value);
     } = true;
 
+    [Category("Blocks and conveyors")]
+    [DisplayName("Read model names safely while new models load")]
+    [Description("Read model names safely while new models load. Restart to apply changes.")]
+    public bool ModelNameLockPatch
+    {
+        get;
+        set => SetValue(ref field, value);
+    } = true;
+
     [Category("Characters")]
     [DisplayName("Skip radiation updates on closed characters")]
     [Description("Skip radiation updates on closed characters. Restart to apply changes.")]

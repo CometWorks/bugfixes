@@ -61,6 +61,7 @@ Each fix has its own page under [`Docs`](Docs) with the bug, the fix and how it 
 - [Blocks missing their own terminal controls and actions when a mod adds controls early](Docs/early-mod-terminal-controls.md)
 - [Crash after a clipboard or projector preview grid fails to load](Docs/clipboard-preview-failed-grid.md)
 - [Crash when radiation damage is queued for a character that then leaves the world](Docs/radiation-stat-closed-character.md)
+- [Crash when a grid is added while another thread loads a new block model](Docs/model-name-lock.md)
 - [Crash when a meteor reaches a safe zone and closes before the zone destroys it](Docs/safe-zone-closed-meteor.md)
 - [Safe zone staying off after a power loss around the end of its paid hour, although its block has zone chips](Docs/safe-zone-power-loss.md)
 - [Crash when a boulder is dug into just before its planet sector loses its physics](Docs/environment-sector-physics.md)
