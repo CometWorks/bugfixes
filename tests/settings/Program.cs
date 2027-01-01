@@ -46,6 +46,7 @@ if (
     || !migrated.HavokBatchRemovalPatch
     || !migrated.HavokListenerSlotPatch
     || !migrated.ConveyorLineGasGroupsPatch
+    || !migrated.SafeZonePowerLossPatch
 )
     throw new Exception("Existing settings must survive, with new fixes at their defaults.");
 

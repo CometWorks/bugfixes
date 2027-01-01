@@ -41,6 +41,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Patches\PlacementTestShapeLeakPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\RadiationStatClosedCharacterPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\SafeZoneClosedMeteorPatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Patches\SafeZonePowerLossPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\SoundBlockEmitterPatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ScriptCompilerNamePatch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Patches\ThrustOverrideMultiplierPatch.cs" />
